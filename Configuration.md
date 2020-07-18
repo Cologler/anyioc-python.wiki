@@ -56,7 +56,9 @@ load_conf(provider, {
 
 #### Required Fields:
 
-- factory
+- factory - can be a string or a callable or a dict.
+            if it is str, it should be a console_scripts like (`module-name:function-name`) string;
+            if it is dict, it should contain `module` and `name` fields.
 - key - only required on the list-style.
 
 #### Optional Fields
