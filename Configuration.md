@@ -97,6 +97,21 @@ load_conf(provider, {
 })
 ```
 
+special field on list style:
+
+- if the optional field `ref` is set `True`, that means the value should resolve on runtime like the factory of service.
+
+for example:
+
+``` py
+load_conf(provider, {
+    'values': [
+        { 'key: 'key_1', 'ref': True, 'value': 'anyioc:ServiceProvider' }
+    ]
+})
+assert provider['key_1'] is anyioc.ServiceProvider
+```
+
 ### Register Binds
 
 ``` py
