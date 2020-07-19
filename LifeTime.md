@@ -17,6 +17,8 @@ There are three kinds of `LifeTime`.
 - scoped - singleton for per ServiceProvider instance. 
 - singleton - always singleton for the ServiceProvider which registered on and all sub scoped `ServiceProvider`. *always thread-safe*.
 
+*For value service (registered with `ServiceProvider.register_value()`), always singleton.*
+
 ## Visibility
 
 - The service which registered on a scoped `ServiceProvider`, only the scoped `ServiceProvider` and sub scoped `ServiceProvider` create from it can visit.
