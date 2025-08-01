@@ -16,17 +16,17 @@ from anyioc.g import ioc
 
 # Module Scoped and Namespace Scoped
 
-anyioc also provides module scoped `ServiceProvider` and namespace scoped `ServiceProvider`:
+anyioc also provides module scoped `ServiceProvider` and top package scoped `ServiceProvider`:
 
 - `anyioc.g.get_module_provider(name=None)`
-- `anyioc.g.get_namespace_provider(name=None)`
+- `anyioc.g.get_pkgroot_provider(name=None)`
 
 If the `name` param is not provided, `get_*_provider` will detect the module name from the caller function.
 
-The difference between each is `get_namespace_provider` will split the module name by `.` and take the first part, that means:
+The difference between each is `get_pkgroot_provider` will split the module name by `.` and take the first part, that means:
 
 ``` py
-get_module_provider('a') is get_namespace_provider('a.b.c')
+get_module_provider('a') is get_pkgroot_provider('a.b.c')
 ```
 
 ## Auto init for `get_*_provider`
